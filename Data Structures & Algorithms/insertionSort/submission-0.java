@@ -1,0 +1,36 @@
+// Definition for a pair
+// class Pair {
+//     int key;
+//     String value;
+//
+//     Pair(int key, String value) {
+//         this.key = key;
+//         this.value = value;
+//     }
+// }
+public class Solution {
+    public List<List<Pair>> insertionSort(List<Pair> pairs) {
+
+        List<List<Pair>> out = new ArrayList<>();
+
+        for(int i=1; i<=pairs.size(); i++){
+
+            int j = i-1;
+            while(j-1>=0 && pairs.get(j-1).key > pairs.get(j).key){
+                Pair temp = pairs.get(j-1);
+                pairs.set(j-1, pairs.get(j));
+                pairs.set(j, temp);
+                j--;
+            }
+            copy(pairs, out);
+        }
+
+        return out;
+
+    }
+
+    private void copy(List<Pair> pair, List<List<Pair>> out){
+        List<Pair> clone = new ArrayList<Pair>(pair);
+        out.add(clone);
+    }
+}
